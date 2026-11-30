@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import RouteScrollReset from "@/components/RouteScrollReset";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { models } from "@/lib/catalog";
 import { DEFAULT_IMAGE } from "@/lib/seo";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd} />
         <FirebaseAnalytics />
+        <RouteScrollReset />
         <a
           href="#main"
           className="sr-only z-50 rounded-lg bg-fg px-4 py-2 text-sm text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

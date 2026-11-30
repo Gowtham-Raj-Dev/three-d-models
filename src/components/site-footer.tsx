@@ -50,6 +50,7 @@ const COLUMNS = [
 /** Who runs the site, how to reach them and the policies — in the footer of every page. */
 const ABOUT = [
   { href: "/about/", label: "About" },
+  { href: "/community/", label: "Community" },
   { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy policy" },
   { href: "/terms/", label: "Terms of use" },

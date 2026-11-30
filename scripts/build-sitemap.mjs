@@ -68,6 +68,7 @@ const pages = [
   ...tutorials.map((t) => ({ path: `/tutorials/${t.slug}/`, images: [t.og], data: t })),
   { path: "/viewer/" },
   { path: "/license/" },
+  { path: "/community/" },
   { path: "/about/" },
   { path: "/contact/" },
   { path: "/privacy/" },
