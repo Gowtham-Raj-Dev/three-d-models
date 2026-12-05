@@ -99,6 +99,8 @@ export const CODELOVE = {
     { name: "VOLTARC Arcade", url: "https://voltarc.codelove.in" },
     { name: "Satisfying Video Maker", url: "https://satisfying-video-maker.codelove.in" },
     { name: "ILoveConvert", url: "https://iloveconvert.codelove.in" },
+    { name: "Webly – Website Tools", url: "https://webly.codelove.in" },
+    { name: "Minisites – Small Website", url: "https://minisites.codelove.in" },
   ],
 };
 
