@@ -101,6 +101,7 @@ export const CODELOVE = {
     { name: "ILoveConvert", url: "https://iloveconvert.codelove.in" },
     { name: "Webly – Website Tools", url: "https://webly.codelove.in" },
     { name: "Minisites – Small Website", url: "https://minisites.codelove.in" },
+    { name: "Noise Remover", url: "https://noiseremover.codelove.in" },
   ],
 };
 
