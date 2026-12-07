@@ -21,7 +21,6 @@ const COLUMNS = [
       { href: "/models/category/ghosts/", label: "Ghosts" },
       { href: "/models/category/hair/", label: "Hair" },
       { href: "/models/category/gaming/", label: "Gaming" },
-      { href: "/models/category/god-of-war/", label: "God of War" },
     ],
   },
   {

@@ -22,7 +22,6 @@ const USES: Record<Category, string[]> = {
   Bikes: ["racing and stunt games", "city traffic scenes", "garage and showroom renders", "cyberpunk worlds"],
   Gaming: ["arcade and action games", "game jams and prototypes", "arena and level design", "RPG loot and props"],
   Hair: ["custom avatars", "character creators", "stylised and anime characters", "VTuber models"],
-  "God of War": ["mythology and action games", "fan renders and posters", "Greek-themed scenes", "character studies"],
   Props: ["dressing game levels", "dungeons and adventure maps", "modular kit building", "scene detail"],
 };
 

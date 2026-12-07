@@ -20,7 +20,6 @@ export type Category =
   | "Trees"
   | "Space"
   | "Weapons"
-  | "God of War"
   | "Skeletons"
   | "Ghosts"
   | "Bikes"
@@ -47,7 +46,6 @@ export const CATEGORIES: Category[] = [
   "Bikes",
   "Gaming",
   "Hair",
-  "God of War",
   "Props",
 ];
 
@@ -56,11 +54,6 @@ export const CATEGORY_INFO: Record<Category, { singular: string; blurb: string; 
     singular: "hairstyle",
     blurb: "Long, bob, bun and anime hairstyles by Sketchfab artists (credit the author)",
     keywords: ["3D hair model", "free hair 3D model", "anime hair 3D model", "hairstyle GLB", "3D hairstyles for avatars"],
-  },
-  "God of War": {
-    singular: "God of War character / warrior",
-    blurb: "Kratos, Spartan champions, archers and mythological deities",
-    keywords: ["Kratos 3D model", "kratos ps2 model", "God of War 3D model", "Spartan warrior 3D model", "Leviathan Axe 3D model", "Blades of Chaos 3D model", "Greek warrior 3D model"],
   },
   Skeletons: {
     singular: "skeleton",
@@ -139,7 +132,7 @@ export const CATEGORY_INFO: Record<Category, { singular: string; blurb: string; 
   },
 };
 
-/** URL segment of a category's landing page: "God of War" → "god-of-war". */
+/** URL segment of a category's landing page: "Skeletons" → "skeletons". */
 export function categorySlug(category: Category): string {
   return category.toLowerCase().replace(/\s+/g, "-");
 }
@@ -312,7 +305,8 @@ const libraryModels: ModelEntry[] = library.models
   .map((m) => {
     const collection = m.collection;
     const category = refineCategory({ title: m.title, category: m.category, collectionKey: m.collectionKey, rigged: m.stats.rigged }) as Category;
-    const isGodOfWarCharacter = category === "God of War" && (m.stats.rigged || /kratos|spartan/i.test(m.title));
+    // The two three.js Spartans: rigged male warriors that also take the Biped clips.
+    const isGodOfWarCharacter = m.collectionKey === "warriors";
     return {
       id: m.id,
       slug: m.slug,
@@ -322,7 +316,7 @@ const libraryModels: ModelEntry[] = library.models
       collection,
       collectionKey: m.collectionKey,
       source: m.source,
-      kind: category === "Characters" || category === "God of War" || category === "Skeletons" ? "human" : category === "Animals" ? "animal" : "object",
+      kind: category === "Characters" || category === "Skeletons" ? "human" : category === "Animals" ? "animal" : "object",
       group: null,
       gender: isGodOfWarCharacter ? "male" : null,
       role: isGodOfWarCharacter ? "Warrior" : null,
@@ -376,7 +370,7 @@ export interface ClipGroup {
 }
 
 export function animationsFor(model: ModelEntry): AnimationEntry[] {
-  if (model.id === "god-of-war-spartan-warrior") {
+  if (model.id === "warriors-spartan-warrior") {
     return [
       { id: "embedded:idle", label: "Combat Idle", set: "m", file: "embedded:idle", duration: 1.5, bytes: 0 },
       { id: "embedded:atk01", label: "Sword Attack", set: "m", file: "embedded:atk01", duration: 1.2, bytes: 0 },
@@ -508,7 +502,6 @@ export function categoryShowcase(category: Category, count = 3): ModelEntry[] {
 
 const SHOWCASE: Record<Category, string[]> = {
   Hair: ["hair-side-swept-bob", "hair-stylized-hair", "hair-honoka-hair"],
-  "God of War": ["god-of-war-kratos", "god-of-war-spartan-warrior", "god-of-war-spartan-archer"],
   Skeletons: ["character-pack-skeletons-Skeleton_Warrior", "character-pack-skeletons-Skeleton_Mage", "character-pack-skeletons-Skeleton_Rogue"],
   Ghosts: ["ghosts-blood-stained-spirit", "ghosts-hooded-horror-woman", "ghosts-human-deer"],
   Bikes: ["bikes-cyberpunk-motorbike", "bikes-chopper-motorcycle", "bikes-carbon-racing-bike"],

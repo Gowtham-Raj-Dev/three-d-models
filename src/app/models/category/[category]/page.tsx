@@ -37,8 +37,8 @@ export function generateStaticParams() {
   return CATEGORIES.filter((c) => inCategory(c).length > 0).map((c) => ({ category: categorySlug(c) }));
 }
 
-/** The category inside a sentence: lower case, except the God of War name. */
-const noun = (category: Category) => (category === "God of War" ? category : category.toLowerCase());
+/** The category inside a sentence: lower case. */
+const noun = (category: Category) => category.toLowerCase();
 
 export async function generateMetadata({ params }: PageProps<"/models/category/[category]">): Promise<Metadata> {
   const { category: slug } = await params;

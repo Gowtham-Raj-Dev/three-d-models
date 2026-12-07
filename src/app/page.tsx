@@ -39,8 +39,8 @@ export const metadata = pageMetadata({
 
 /** Models in the hero picker, with the clip each character plays. */
 const HERO = [
-  { id: "god-of-war-spartan-warrior", clip: "atk01" },
-  { id: "god-of-war-kratos-gow4", clip: null },
+  { id: "warriors-spartan-warrior", clip: "atk01" },
+  { id: "q-rpg-characters-Warrior", clip: null },
   { id: "character-pack-skeletons-Skeleton_Warrior", clip: null },
   { id: "bikes-cyberpunk-motorbike", clip: null },
   { id: "gaming-combat-soldier", clip: null },
@@ -48,11 +48,11 @@ const HERO = [
   { id: "car-kit-police", clip: null },
 ];
 const FEATURED_IDS = [
-  "god-of-war-kratos-gow4",
-  "god-of-war-spartan-warrior",
-  "god-of-war-blade-of-olympus",
-  "god-of-war-ragnarok-mjolnir",
-  "god-of-war-blades-of-chaos-detailed",
+  "warriors-spartan-warrior",
+  "q-rpg-characters-Warrior",
+  "q-rpg-characters-Wizard",
+  "q-mechs-George",
+  "q-cute-monsters-YellowDragon",
   "character-pack-skeletons-Skeleton_Warrior",
   "bikes-cyberpunk-motorbike",
   "gaming-combat-soldier",
@@ -233,7 +233,7 @@ export default function Home() {
               Free 3D models in GLB, <span className="text-gradient">ready for production.</span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
-              God of War heroes, skeletons, bikes, gaming assets, rigged characters, vehicles, buildings and more — {formatNumber(models.length)}{" "}
+              Warriors, skeletons, bikes, gaming assets, rigged characters, vehicles, buildings and more — {formatNumber(models.length)}{" "}
               free models you can preview in real-time 3D and download as GLB in one click. Free for personal and commercial use.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

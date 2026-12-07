@@ -81249,362 +81249,14 @@
    }
   },
   {
-   "id": "god-of-war-blade-of-olympus",
-   "slug": "god-of-war-blade-of-olympus",
-   "title": "Blade of Olympus",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/blade-of-olympus.glb",
-   "glbBytes": 2263780,
-   "thumb": {
-    "src": "/library/god-of-war/blade-of-olympus.webp",
-    "width": 105,
-    "height": 600
-   },
-   "stats": {
-    "triangles": 33766,
-    "vertices": 18032,
-    "materials": 1,
-    "textures": 3,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     0.416,
-     2,
-     0.213
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-blades-of-chaos-detailed",
-   "slug": "god-of-war-blades-of-chaos-detailed",
-   "title": "Blades of Chaos — High Fidelity Twin Blades",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/blades-of-chaos-detailed.glb",
-   "glbBytes": 14119532,
-   "thumb": {
-    "src": "/library/god-of-war/blades-of-chaos-detailed.webp",
-    "width": 480,
-    "height": 135
-   },
-   "stats": {
-    "triangles": 2690,
-    "vertices": 2496,
-    "materials": 8,
-    "textures": 23,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     1061.088,
-     600.874,
-     371.006
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-blades-of-chaos",
-   "slug": "god-of-war-blades-of-chaos",
-   "title": "Blades of Chaos Twin Daggers",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/blades-of-chaos.glb",
-   "stats": {
-    "triangles": 290,
-    "vertices": 160,
-    "materials": 1,
-    "textures": 1,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     0.25,
-     0.95,
-     0.12
-    ]
-   },
-   "glbBytes": 24228,
-   "thumb": {
-    "src": "/library/god-of-war/blades-of-chaos.webp",
-    "width": 205,
-    "height": 600
-   }
-  },
-  {
-   "id": "god-of-war-kratos-ps2",
-   "slug": "god-of-war-kratos-ps2",
-   "title": "Kratos — Classic PS2 Edition",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos-ps2-classic.glb",
-   "glbBytes": 317480,
-   "thumb": {
-    "src": "/library/god-of-war/kratos-ps2-classic.webp",
-    "width": 378,
-    "height": 600
-   },
-   "stats": {
-    "triangles": 5396,
-    "vertices": 3651,
-    "materials": 6,
-    "textures": 3,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     27.688,
-     8.625,
-     37.25
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-kratos",
-   "slug": "god-of-war-kratos",
-   "title": "Kratos — Ghost of Sparta",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos.glb",
-   "stats": {
-    "triangles": 39380,
-    "vertices": 118140,
-    "materials": 1,
-    "textures": 1,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     0.767,
-     1,
-     0.707
-    ]
-   },
-   "glbBytes": 1405784,
-   "thumb": {
-    "src": "/library/god-of-war/kratos.webp",
-    "width": 379,
-    "height": 547
-   }
-  },
-  {
-   "id": "god-of-war-kratos-gow4",
-   "slug": "god-of-war-kratos-gow4",
-   "title": "Kratos — God of War (2018 / Ragnarök)",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos-god-of-war-4.glb",
-   "glbBytes": 35864836,
-   "thumb": {
-    "src": "/library/god-of-war/kratos-god-of-war-4.webp",
-    "width": 368,
-    "height": 600
-   },
-   "stats": {
-    "triangles": 144245,
-    "vertices": 166451,
-    "materials": 23,
-    "textures": 22,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     17.755,
-     7.386,
-     24.861
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-kratos-gow1",
-   "slug": "god-of-war-kratos-gow1",
-   "title": "Kratos — God of War I",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos-gow1.glb",
-   "glbBytes": 318584,
-   "thumb": {
-    "src": "/library/god-of-war/kratos-gow1.webp",
-    "width": 372,
-    "height": 600
-   },
-   "stats": {
-    "triangles": 5396,
-    "vertices": 3651,
-    "materials": 6,
-    "textures": 3,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     27.688,
-     8.625,
-     37.25
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-kratos-gow3",
-   "slug": "god-of-war-kratos-gow3",
-   "title": "Kratos — God of War III",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos-gow3.glb",
-   "glbBytes": 10368804,
-   "thumb": {
-    "src": "/library/god-of-war/kratos-gow3.webp",
-    "width": 480,
-    "height": 510
-   },
-   "stats": {
-    "triangles": 22893,
-    "vertices": 13230,
-    "materials": 9,
-    "textures": 14,
-    "animations": 0,
-    "rigged": true,
-    "size": [
-     1.656,
-     1.498,
-     0.301
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-kratos-god-armor-gow2",
-   "slug": "god-of-war-kratos-god-armor-gow2",
-   "title": "Kratos with God Armor — God of War II",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/kratos-god-armor-gow2.glb",
-   "glbBytes": 630200,
-   "thumb": {
-    "src": "/library/god-of-war/kratos-god-armor-gow2.webp",
-    "width": 380,
-    "height": 600
-   },
-   "stats": {
-    "triangles": 5738,
-    "vertices": 4411,
-    "materials": 7,
-    "textures": 4,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     278.25,
-     90.375,
-     371.75
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-leviathan-axe",
-   "slug": "god-of-war-leviathan-axe",
-   "title": "Leviathan Frost Battle Axe",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/leviathan-axe.glb",
-   "stats": {
-    "triangles": 320,
-    "vertices": 180,
-    "materials": 1,
-    "textures": 1,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     0.35,
-     1.2,
-     0.15
-    ]
-   },
-   "glbBytes": 25864,
-   "thumb": {
-    "src": "/library/god-of-war/leviathan-axe.webp",
-    "width": 395,
-    "height": 591
-   }
-  },
-  {
-   "id": "god-of-war-ragnarok-mjolnir",
-   "slug": "god-of-war-ragnarok-mjolnir",
-   "title": "Mjölnir Warhammer — God of War Ragnarök",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/god-of-war-ragnarok-mjolnir.glb",
-   "glbBytes": 6612248,
-   "thumb": {
-    "src": "/library/god-of-war/god-of-war-ragnarok-mjolnir.webp",
-    "width": 435,
-    "height": 594
-   },
-   "stats": {
-    "triangles": 10724,
-    "vertices": 7153,
-    "materials": 1,
-    "textures": 5,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     0.492,
-     0.174,
-     0.697
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-chest",
-   "slug": "god-of-war-chest",
-   "title": "Nornir Mythic Chest — God of War",
-   "source": "cc0",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/god-of-war-chest.glb",
-   "glbBytes": 4410036,
-   "thumb": {
-    "src": "/library/god-of-war/god-of-war-chest.webp",
-    "width": 480,
-    "height": 370
-   },
-   "stats": {
-    "triangles": 7428,
-    "vertices": 5023,
-    "materials": 2,
-    "textures": 7,
-    "animations": 0,
-    "rigged": false,
-    "size": [
-     168.075,
-     122.778,
-     94.992
-    ]
-   }
-  },
-  {
-   "id": "god-of-war-spartan-archer",
-   "slug": "god-of-war-spartan-archer",
+   "id": "warriors-spartan-archer",
+   "slug": "warriors-spartan-archer",
    "title": "Spartan Bow Archer",
    "source": "mit",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/spartan-archer.glb",
+   "collection": "Spartan Warriors",
+   "collectionKey": "warriors",
+   "category": "Characters",
+   "glb": "/library/warriors/spartan-archer.glb",
    "stats": {
     "triangles": 1540,
     "vertices": 820,
@@ -81620,20 +81272,20 @@
    },
    "glbBytes": 105320,
    "thumb": {
-    "src": "/library/god-of-war/spartan-archer.webp",
+    "src": "/library/warriors/spartan-archer.webp",
     "width": 382,
     "height": 526
    }
   },
   {
-   "id": "god-of-war-spartan-warrior",
-   "slug": "god-of-war-spartan-warrior",
+   "id": "warriors-spartan-warrior",
+   "slug": "warriors-spartan-warrior",
    "title": "Spartan Champion Warrior",
    "source": "mit",
-   "collection": "God of War",
-   "collectionKey": "god-of-war",
-   "category": "God of War",
-   "glb": "/library/god-of-war/spartan-warrior.glb",
+   "collection": "Spartan Warriors",
+   "collectionKey": "warriors",
+   "category": "Characters",
+   "glb": "/library/warriors/spartan-warrior.glb",
    "stats": {
     "triangles": 1980,
     "vertices": 1042,
@@ -81649,7 +81301,7 @@
    },
    "glbBytes": 278940,
    "thumb": {
-    "src": "/library/god-of-war/spartan-warrior.webp",
+    "src": "/library/warriors/spartan-warrior.webp",
     "width": 335,
     "height": 574
    }
@@ -227051,7 +226703,7 @@
    "source": "cc0",
    "collection": "Tomb Chaser 1",
    "collectionKey": "tomb-chaser-1",
-   "category": "God of War",
+   "category": "Characters",
    "glb": "/library/tomb-chaser-1/god-anubis-art.glb",
    "glbBytes": 31732,
    "thumb": {
@@ -227080,7 +226732,7 @@
    "source": "cc0",
    "collection": "Tomb Chaser 1",
    "collectionKey": "tomb-chaser-1",
-   "category": "God of War",
+   "category": "Characters",
    "glb": "/library/tomb-chaser-1/god-bastet-art.glb",
    "glbBytes": 28756,
    "thumb": {
@@ -227109,7 +226761,7 @@
    "source": "cc0",
    "collection": "Tomb Chaser 1",
    "collectionKey": "tomb-chaser-1",
-   "category": "God of War",
+   "category": "Characters",
    "glb": "/library/tomb-chaser-1/god-ra-art.glb",
    "glbBytes": 34976,
    "thumb": {

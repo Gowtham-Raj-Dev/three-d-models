@@ -57,7 +57,6 @@ export const SITE = {
     "free furniture 3D models",
     "free tree 3D models",
     "tree glb model",
-    "kratos ps2 model",
     "soldier.glb",
     "gaming 3d models",
     "james webb space telescope 3d model free download",

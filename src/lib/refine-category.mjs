@@ -39,10 +39,8 @@ function isCharacterBody(m) {
  * @returns {string} the refined category
  */
 export function refineCategory(m) {
-  // 1. God of War & Ancient Warrior Legends
-  if (m.collectionKey === "god-of-war" || /\b(kratos|spartan champion|spartan bow|god anubis|god bastet|god ra|leviathan axe|blades of chaos)\b/i.test(m.title)) {
-    return "God of War";
-  }
+  // 1. Spartan warriors (generic three.js characters)
+  if (m.collectionKey === "warriors") return "Characters";
 
   // 2. Skeletons & Undead
   if (m.collectionKey === "character-pack-skeletons" || /\bskeleton\b/i.test(m.title)) {

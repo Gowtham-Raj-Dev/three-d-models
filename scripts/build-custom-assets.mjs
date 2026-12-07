@@ -4,11 +4,8 @@ import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import sharp from "sharp";
-import { Document, NodeIO } from "@gltf-transform/core";
-import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { ROOT, optimizeToGlb, download, exists, log } from "./library/common.mjs";
 import { renderThumbnails } from "./library/thumbs.mjs";
-import { decodeTGA } from "./lib/tga.mjs";
 
 const exec = promisify(execFile);
 const FBX2GLTF = path.join(
@@ -22,100 +19,6 @@ const FBX2GLTF = path.join(
 
 const CACHE_DIR = path.join(ROOT, ".cache", "custom-downloads");
 fs.mkdirSync(CACHE_DIR, { recursive: true });
-
-async function buildKratos() {
-  log("Building Kratos (God of War)...");
-  const kratosDir = path.join(CACHE_DIR, "kratos");
-  fs.mkdirSync(kratosDir, { recursive: true });
-
-  const objPath = path.join(kratosDir, "face.obj");
-  const tgaPath = path.join(kratosDir, "tex.tga");
-  await download("https://raw.githubusercontent.com/LIU-Yuxin/SyncMVD/main/data/face/face.obj", objPath);
-  await download("https://raw.githubusercontent.com/LIU-Yuxin/SyncMVD/main/data/face/tex.tga", tgaPath);
-
-  // Decode TGA texture
-  const tgaBuf = fs.readFileSync(tgaPath);
-  const { width, height, channels, data } = decodeTGA(tgaBuf);
-
-  // Composite Kratos signature red war paint tattoo and rugged warrior beard
-  const svgOverlay = `
-<svg width='${width}' height='${height}' xmlns='http://www.w3.org/2000/svg'>
-  <!-- Ashen pale skin tone tint -->
-  <rect width='${width}' height='${height}' fill='rgba(240, 235, 230, 0.14)' />
-  
-  <!-- Kratos crimson war tattoo over skull, forehead, down across eye and jaw -->
-  <path d='M 385 220 Q 345 235 285 244 Q 230 252 175 264 Q 135 274 95 292' stroke='#8b0000' stroke-width='42' stroke-linecap='round' stroke-linejoin='round' fill='none' opacity='0.85' />
-  <path d='M 380 222 Q 342 236 285 245 Q 230 252 175 264 Q 135 274 98 290' stroke='#b81414' stroke-width='32' stroke-linecap='round' stroke-linejoin='round' fill='none' opacity='0.92' />
-  <path d='M 375 225 Q 340 238 285 246 Q 230 252 175 264 Q 135 274 102 288' stroke='#df1f1f' stroke-width='20' stroke-linecap='round' stroke-linejoin='round' fill='none' opacity='0.95' />
-  <path d='M 370 228 Q 338 240 285 247 Q 230 252 175 264 Q 135 274 105 286' stroke='#ff4d4d' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none' opacity='0.7' />
-
-  <!-- Spartan beard and stubble around mouth, chin, and jawline -->
-  <path d='M 145 200 Q 135 256 145 310 Q 185 330 225 295 Q 200 256 225 215 Q 185 180 145 200 Z' fill='rgba(32, 24, 20, 0.55)' filter='blur(12px)' />
-  <ellipse cx='190' cy='256' rx='38' ry='48' fill='rgba(25, 18, 14, 0.65)' filter='blur(10px)' />
-  <!-- Menacing dark brows -->
-  <path d='M 270 295 Q 295 290 310 305' stroke='#1c1410' stroke-width='14' stroke-linecap='round' fill='none' opacity='0.85' />
-  <path d='M 270 215 Q 295 220 310 205' stroke='#1c1410' stroke-width='14' stroke-linecap='round' fill='none' opacity='0.85' />
-</svg>
-`;
-
-  const texPng = await sharp(data, { raw: { width, height, channels } })
-    .composite([{ input: Buffer.from(svgOverlay), blend: "over" }])
-    .png()
-    .toBuffer();
-
-  const objText = fs.readFileSync(objPath, "utf8");
-  const loader = new OBJLoader();
-  const obj = loader.parse(objText);
-  const meshObj = obj.children[0];
-  const geom = meshObj.geometry;
-
-  const doc = new Document();
-  const buffer = doc.createBuffer();
-  const posAcc = doc.createAccessor("position").setType("VEC3").setArray(geom.attributes.position.array).setBuffer(buffer);
-  const normAcc = doc.createAccessor("normal").setType("VEC3").setArray(geom.attributes.normal.array).setBuffer(buffer);
-  const uvAcc = doc.createAccessor("uv").setType("VEC2").setArray(geom.attributes.uv.array).setBuffer(buffer);
-
-  const texture = doc.createTexture("kratos_diffuse").setImage(texPng).setMimeType("image/png");
-  const material = doc.createMaterial("Kratos_Skin")
-    .setBaseColorTexture(texture)
-    .setRoughnessFactor(0.65)
-    .setMetallicFactor(0.1);
-
-  const prim = doc.createPrimitive()
-    .setAttribute("POSITION", posAcc)
-    .setAttribute("NORMAL", normAcc)
-    .setAttribute("TEXCOORD_0", uvAcc)
-    .setMaterial(material);
-
-  const mesh = doc.createMesh("Kratos").addPrimitive(prim);
-  const node = doc.createNode("Kratos_Ghost_of_Sparta").setMesh(mesh);
-  doc.createScene("DefaultScene").addChild(node);
-
-  const io = new NodeIO();
-  const rawGlb = path.join(kratosDir, "kratos-raw.glb");
-  await io.write(rawGlb, doc);
-
-  const outGlb = path.join(ROOT, "public", "library", "god-of-war", "kratos.glb");
-  const stats = await optimizeToGlb(rawGlb, outGlb, {
-    textureSize: 1024,
-    license: {
-      copyright: "Fan art recreation of Kratos (God of War). Santa Monica Studio / Sony.",
-      license: "CC-BY-NC-4.0",
-      licenseText: "Non-commercial fan asset.",
-    },
-  });
-
-  return {
-    id: "god-of-war-kratos",
-    title: "Kratos — Ghost of Sparta",
-    collection: "God of War",
-    collectionKey: "god-of-war",
-    category: "God of War",
-    source: "cc0",
-    glb: "/library/god-of-war/kratos.glb",
-    stats,
-  };
-}
 
 async function buildFbxModel({ name, title, category, collection, collectionKey, fbxUrl, texUrl, texName }) {
   log(`Building FBX model: ${title}...`);
@@ -213,22 +116,15 @@ async function buildFolderGltf({ name, title, category, collection, collectionKe
 export async function buildAllSpecialModels() {
   const models = [];
 
-  // 1. Kratos (God of War)
-  try {
-    models.push(await buildKratos());
-  } catch (err) {
-    console.error("Failed building Kratos:", err);
-  }
-
-  // 2. Spartan Warrior (God of War / Greek Champion)
+  // 2. Spartan Warrior (three.js example, MIT)
   try {
     models.push(
       await buildFbxModel({
         name: "spartan-warrior",
         title: "Spartan Champion Warrior",
-        category: "God of War",
-        collection: "God of War",
-        collectionKey: "god-of-war",
+        category: "Characters",
+        collection: "Spartan Warriors",
+        collectionKey: "warriors",
         fbxUrl: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/fbx/warrior/Warrior.fbx",
         texUrl: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/fbx/warrior/100820_kl_npc_d_512.png",
         texName: "100820_kl_npc_d_512.png",
@@ -238,15 +134,15 @@ export async function buildAllSpecialModels() {
     console.error("Failed building Spartan Warrior:", err);
   }
 
-  // 3. Spartan Archer (God of War / Ranger)
+  // 3. Spartan Archer (three.js example, MIT)
   try {
     models.push(
       await buildFbxModel({
         name: "spartan-archer",
         title: "Spartan Bow Archer",
-        category: "God of War",
-        collection: "God of War",
-        collectionKey: "god-of-war",
+        category: "Characters",
+        collection: "Spartan Warriors",
+        collectionKey: "warriors",
         fbxUrl: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/fbx/archer/ArcherRi01.fbx",
         texUrl: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/fbx/archer/ArcherRi01.png",
         texName: "ArcherRi01.png",

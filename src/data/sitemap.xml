@@ -118,13 +118,6 @@
     <image:image><image:loc>https://models.codelove.in/og/category-hair.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://models.codelove.in/models/category/god-of-war/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/og/category-god-of-war.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://models.codelove.in/models/category/props/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
@@ -211,6 +204,12 @@
   </url>
   <url>
     <loc>https://models.codelove.in/models/collection/q-rpg-characters/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://models.codelove.in/models/collection/warriors/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -439,7 +438,7 @@
   </url>
   <url>
     <loc>https://models.codelove.in/models/collection/tomb-chaser-1/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -721,12 +720,6 @@
   </url>
   <url>
     <loc>https://models.codelove.in/models/collection/hair/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/collection/god-of-war/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -21595,102 +21588,18 @@
     <image:image><image:loc>https://models.codelove.in/library/ghosts/human-deer.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://models.codelove.in/models/god-of-war-blade-of-olympus/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <loc>https://models.codelove.in/models/warriors-spartan-archer/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/blade-of-olympus.webp</image:loc></image:image>
+    <image:image><image:loc>https://models.codelove.in/library/warriors/spartan-archer.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://models.codelove.in/models/god-of-war-blades-of-chaos-detailed/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <loc>https://models.codelove.in/models/warriors-spartan-warrior/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/blades-of-chaos-detailed.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-blades-of-chaos/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/blades-of-chaos.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos-ps2/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos-ps2-classic.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos-gow4/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos-god-of-war-4.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos-gow1/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos-gow1.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos-gow3/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos-gow3.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-kratos-god-armor-gow2/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/kratos-god-armor-gow2.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-leviathan-axe/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/leviathan-axe.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-ragnarok-mjolnir/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/god-of-war-ragnarok-mjolnir.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-chest/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/god-of-war-chest.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-spartan-archer/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/spartan-archer.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://models.codelove.in/models/god-of-war-spartan-warrior/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://models.codelove.in/library/god-of-war/spartan-warrior.webp</image:loc></image:image>
+    <image:image><image:loc>https://models.codelove.in/library/warriors/spartan-warrior.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://models.codelove.in/models/graveyard-kit-altar-stone/</loc>
@@ -56778,21 +56687,21 @@
   </url>
   <url>
     <loc>https://models.codelove.in/models/tomb-chaser-1-god-anubis-art/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://models.codelove.in/library/tomb-chaser-1/god-anubis-art.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://models.codelove.in/models/tomb-chaser-1-god-bastet-art/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://models.codelove.in/library/tomb-chaser-1/god-bastet-art.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://models.codelove.in/models/tomb-chaser-1-god-ra-art/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://models.codelove.in/library/tomb-chaser-1/god-ra-art.webp</image:loc></image:image>

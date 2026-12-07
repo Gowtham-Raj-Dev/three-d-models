@@ -154,9 +154,9 @@ export const K = {
   stoneWall: grave("stone-wall"),
   brickWall: grave("brick-wall"),
   graveMound: grave("grave"),
-  // God of War collection: the frost axe and chaos blade (hero / troop gear)
-  frostAxe: "god-of-war/leviathan-axe",
-  chaosBlade: "god-of-war/blades-of-chaos",
+  // Skeleton pack weapons: the frost axe and chaos blade (hero / troop gear)
+  frostAxe: "character-pack-skeletons/skeleton-axe",
+  chaosBlade: "character-pack-skeletons/skeleton-blade",
   // Weapons from the library's Weapons page (Character Pack Adventures): the new troops' gear
   battleAxe: "character-pack-adventures/axe-2handed",
   heavyCrossbow: "character-pack-adventures/crossbow-2handed",
@@ -182,8 +182,8 @@ export const K = {
   // Heroes, the Knight and the Skeleton Trap's skeletons
   king: "character-pack-adventures/barbarian",
   knight: "character-pack-adventures/knight",
-  queen: "god-of-war/spartan-archer",
-  bones: "god-of-war/spartan-warrior",
+  queen: "warriors/spartan-archer",
+  bones: "warriors/spartan-warrior",
 } as const;
 
 export type ModelName = keyof typeof K;

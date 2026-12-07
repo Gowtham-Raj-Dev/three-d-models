@@ -48,7 +48,7 @@ export default function ModelsPage() {
           <Eyebrow>Free catalog</Eyebrow>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">All 3D models</h1>
           <p className="text-base leading-relaxed text-muted sm:text-lg">
-            {formatNumber(models.length)} free 3D models in {collections.length} collections — God of War heroes, skeletons,
+            {formatNumber(models.length)} free 3D models in {collections.length} collections — warriors, skeletons,
             bikes, gaming assets, rigged characters, animals, vehicles, and more. Preview in 3D and download instantly.
           </p>
         </div>

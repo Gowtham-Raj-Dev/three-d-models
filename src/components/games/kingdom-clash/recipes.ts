@@ -677,7 +677,7 @@ const readyClips = (name = "ready") => ({ idle: name, walk: `${name}-walk` });
 
 /** KayKit adventurers (the Axe King). */
 const KAYKIT_CLIPS: Record<string, string> = { idle: "Idle", walk: "Walking_A", sprint: "Running_A", die: "Death_A", "emote-yes": "Cheer", "interact-right": "Interact", sleep: "Lie_Idle", ability: "Cheer" };
-/** The God of War collection's biped rig (the skeleton, and the Elf Queen who borrows its clips). */
+/** The Spartan warriors' biped rig (the skeleton, and the Elf Queen who borrows its clips). */
 const BIPED_CLIPS: Record<string, string> = { idle: "idle", walk: "mv_tar21", sprint: "mv_tar21", die: "hurt", "emote-yes": "win", "interact-right": "win", sleep: "shuimian", enter: "enter", ability: "win" };
 
 const sword = (look?: Look, s = 1): Gear => ({ m: "sword", bone: "arm-right", x: -0.06, y: -0.13, z: 0.07, rx: R90, s, look });

@@ -238,7 +238,7 @@ export function ModelGallery({
                 setQuery(e.target.value);
                 setPages(1);
               }}
-              placeholder="Search Kratos, skeletons, bikes, arcade, weapons, cars…"
+              placeholder="Search warriors, skeletons, bikes, arcade, weapons, cars…"
               className="h-9 w-full rounded-full border border-line bg-white/[0.03] pr-8 pl-9 text-sm text-fg placeholder:text-subtle focus:border-accent/60 focus:outline-none"
             />
             {query && (

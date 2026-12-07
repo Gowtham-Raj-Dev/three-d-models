@@ -4,7 +4,6 @@ import type { CardModel, Category } from "@/lib/catalog";
 
 /** Glow colour behind each category's thumbnail (hex with alpha; used as --g by .mc-glow in globals.css). */
 const GLOW: Record<Category, string> = {
-  "God of War": "#dc26264d",
   Hair: "#fbbf2440",
   Skeletons: "#22d3ee33",
   Ghosts: "#7dd3fc40",
