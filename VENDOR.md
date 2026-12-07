@@ -53,7 +53,7 @@ You can delete `vendor/` again when the build is done.
 | Folder | Re-created by | Downloads from |
 | --- | --- | --- |
 | `.cache/build` | `npm run models:build` | `vendor/` (above) |
-| `.cache/library` | `npm run library:build` | Kenney, KayKit, Polygonal Mind, NASA |
+| `.cache/library` (or `$env:LIBRARY_CACHE`) | `npm run library:build` | Kenney, KayKit, Polygonal Mind, NASA, Quaternius (OpenGameArt), Poly Haven (API) |
 | `.cache/custom-downloads` | `node scripts/build-custom-assets.mjs` | URLs inside that script |
 
 **Exception — `.cache/hair-raw` is not re-downloaded.** It holds the six Sketchfab hairstyle downloads that

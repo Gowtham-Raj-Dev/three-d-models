@@ -48,6 +48,17 @@ https://creativecommons.org/publicdomain/zero/1.0/ — full text in `public/lice
 Modifications: converted to single-file glTF 2.0 (.glb) with embedded WebP textures and meshopt compression;
 skinned Kenney characters were converted from FBX with one model per skin.
 
+## Quaternius and Poly Haven (CC0 1.0)
+
+The models in `public/library/q-*` are by Quaternius (www.quaternius.com), taken from the author's own CC0 uploads
+on OpenGameArt (opengameart.org/users/quaternius). The models in `public/library/polyhaven-*` are from Poly Haven
+(polyhaven.com), whose assets are the original work of its staff or of artists who gave or sold them to Poly Haven.
+Both are dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ — full
+text in `public/licenses/CC0-1.0.txt`. Each GLB names its author in its glTF `asset.copyright`.
+
+Modifications: converted to single-file glTF 2.0 (.glb) (Quaternius FBX files with FBX2glTF), textures resized to
+at most 1024 px WebP, dense meshes simplified, meshopt compression.
+
 ## Sketchfab hairstyles (CC BY 4.0 / CC BY-ND 4.0)
 
 The models in `public/library/hair` are by Sketchfab artists, under Creative Commons licenses that require credit

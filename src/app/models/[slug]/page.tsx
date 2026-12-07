@@ -90,15 +90,13 @@ export async function generateMetadata({ params }: PageProps<"/models/[slug]">):
   };
 }
 
-function structuredData(model: ModelEntry, faqs: { q: string; a: string }[]) {
+// No FAQPage data here: Google shows FAQ rich results only for government and health sites since 2023, and every
+// page carries its JSON-LD twice (HTML + router payload) — on ~8,700 model pages that was ~40 MB of the models repo,
+// which must stay under GitHub Pages' 1 GB limit. The questions are still on the page as text.
+function structuredData(model: ModelEntry) {
   const url = absoluteUrl(`/models/${model.slug}/`);
   const src = sourceOf(model);
   return [
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
     {
       "@context": "https://schema.org",
       "@type": "3DModel",
@@ -208,7 +206,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-6">
-      <JsonLd data={structuredData(model, faqs)} />
+      <JsonLd data={structuredData(model)} />
       <nav className="mb-4 flex items-center gap-2 text-sm text-subtle sm:mb-5" aria-label="Breadcrumb">
         <Link href="/models/" className="hover:text-fg">
           Models

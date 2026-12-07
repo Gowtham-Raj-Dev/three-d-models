@@ -1,4 +1,6 @@
+import { JsonLd } from "@/components/json-ld";
 import { TextLink, TextList, TextPage, TextSection } from "@/components/text-page";
+import { siteJsonLd } from "@/lib/site-json-ld";
 import { allCollections, CATEGORIES, clipGroups, countBy, formatNumber, models, SOURCES, type SourceKey } from "@/lib/catalog";
 import { games } from "@/lib/games";
 import { pageMetadata } from "@/lib/seo";
@@ -28,6 +30,8 @@ export default function AboutPage() {
     .filter((l) => l.count > 0);
 
   return (
+    <>
+    <JsonLd data={siteJsonLd} />
     <TextPage
       eyebrow="About"
       title="A free 3D model library, made to be used."
@@ -131,5 +135,6 @@ export default function AboutPage() {
         </p>
       </TextSection>
     </TextPage>
+    </>
   );
 }

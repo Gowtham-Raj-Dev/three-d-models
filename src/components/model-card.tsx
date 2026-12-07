@@ -1,25 +1,26 @@
-import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { asset } from "@/lib/asset";
 import type { CardModel, Category } from "@/lib/catalog";
 
+/** Glow colour behind each category's thumbnail (hex with alpha; used as --g by .mc-glow in globals.css). */
 const GLOW: Record<Category, string> = {
-  "God of War": "from-red-600/30",
-  Hair: "from-amber-400/25",
-  Skeletons: "from-cyan-400/20",
-  Ghosts: "from-sky-300/25",
-  Bikes: "from-emerald-400/20",
-  Gaming: "from-purple-500/25",
-  Characters: "from-violet-500/20",
-  Animals: "from-emerald-400/15",
-  Vehicles: "from-sky-400/15",
-  Buildings: "from-amber-300/15",
-  Furniture: "from-orange-300/15",
-  Food: "from-rose-400/15",
-  Nature: "from-lime-400/15",
-  Trees: "from-green-400/15",
-  Space: "from-indigo-400/20",
-  Weapons: "from-red-400/15",
-  Props: "from-fuchsia-400/15",
+  "God of War": "#dc26264d",
+  Hair: "#fbbf2440",
+  Skeletons: "#22d3ee33",
+  Ghosts: "#7dd3fc40",
+  Bikes: "#34d39933",
+  Gaming: "#a855f740",
+  Characters: "#8b5cf633",
+  Animals: "#34d39926",
+  Vehicles: "#38bdf826",
+  Buildings: "#fcd34d26",
+  Furniture: "#fdba7426",
+  Food: "#fb718526",
+  Nature: "#a3e63526",
+  Trees: "#4ade8026",
+  Space: "#818cf833",
+  Weapons: "#f8717126",
+  Props: "#e879f926",
 };
 
 function fileSize(bytes: number) {
@@ -28,15 +29,13 @@ function fileSize(bytes: number) {
 
 // Model pages are plain links: on GitHub Pages they live in their own repo without the router's .txt payloads
 // (6,800 pages × 5 files would not fit under the 1 GB limit), so the browser loads the HTML page directly.
+// The card is on almost every page (up to dozens of times), so it uses the short .mc-* classes from globals.css.
 export function ModelCard({ model, priority = false }: { model: CardModel; priority?: boolean }) {
   return (
-    <a
-      href={asset(`/models/${model.slug}/`)}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_60px_-24px_rgb(139_92_246/0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#1a1726_0%,#0d0d13_70%)]">
-        <div className={`absolute inset-0 bg-gradient-to-b ${GLOW[model.category]} via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100`} />
-        <div className="absolute inset-x-8 bottom-4 h-5 rounded-[100%] bg-black/70 blur-md" />
+    <a href={asset(`/models/${model.slug}/`)} className="mc">
+      <div className="mc-art">
+        <div className="mc-glow" style={{ "--g": GLOW[model.category] } as CSSProperties} />
+        <div className="mc-sh" />
         {model.thumb && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -46,19 +45,21 @@ export function ModelCard({ model, priority = false }: { model: CardModel; prior
             height={model.thumb.height}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            className="absolute inset-0 m-auto h-[86%] w-[86%] object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="mc-img"
           />
         )}
-        <span className="absolute top-3 right-3 grid size-8 translate-y-1 place-items-center rounded-full bg-fg text-bg opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <ArrowUpRight className="size-4" />
+        <span className="mc-go">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-0.5 border-t border-line px-4 py-3.5">
-        <h2 className="truncate text-sm font-medium text-fg">{model.title}</h2>
-        <p className="truncate text-xs text-muted">{model.subtitle}</p>
-        <div className="mt-2 flex items-center justify-between text-[11px] text-subtle">
+      <div className="mc-b">
+        <h2 className="mc-t">{model.title}</h2>
+        <p className="mc-s">{model.subtitle}</p>
+        <div className="mc-m">
           <span>{new Intl.NumberFormat("en-US").format(model.triangles)} tris</span>
-          <span className="rounded-full border border-line px-2 py-0.5">GLB · {fileSize(model.glbBytes)}</span>
+          <b>GLB · {fileSize(model.glbBytes)}</b>
         </div>
       </div>
     </a>

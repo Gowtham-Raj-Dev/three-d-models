@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { FirebaseAnalytics } from "@/components/firebase-analytics";
-import { JsonLd } from "@/components/json-ld";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,7 +8,7 @@ import RouteScrollReset from "@/components/RouteScrollReset";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { models } from "@/lib/catalog";
 import { DEFAULT_IMAGE } from "@/lib/seo";
-import { absoluteUrl, CODELOVE, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -60,46 +59,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/** CodeLove's "@id" is on its own domain, so every CodeLove site's structured data names the same publisher. */
-const publisherId = `${CODELOVE.url}/#organization`;
-const personId = `${SITE.authorUrl}/#person`;
-
-const siteJsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": personId,
-    name: SITE.author,
-    url: SITE.authorUrl,
-    worksFor: { "@id": publisherId },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.brand,
-    alternateName: [SITE.shortName, "CodeLove 3D Models", "CodeLove Models", "Free GLB Models", "Free 3D Models GLB"],
-    url: absoluteUrl("/"),
-    description: SITE.description,
-    inLanguage: "en",
-    creator: { "@id": personId },
-    publisher: { "@id": publisherId },
-    // The gallery reads ?q= from the URL (src/components/model-gallery.tsx), so this search link is real.
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/models/")}?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": publisherId,
-    name: CODELOVE.name,
-    url: CODELOVE.url,
-    founder: { "@id": personId },
-    sameAs: [CODELOVE.url, ...CODELOVE.tools.map((t) => t.url)],
-  },
-];
+// Site-wide Person / WebSite / Organization JSON-LD lives in src/lib/site-json-ld.ts (home + about pages only).
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -114,7 +74,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script defer src="https://admin.codelove.in/t.js" />
       </head>
       <body className="flex min-h-full flex-col">
-        <JsonLd data={siteJsonLd} />
         <FirebaseAnalytics />
         <RouteScrollReset />
         <a

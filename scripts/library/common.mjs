@@ -10,7 +10,8 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer
 import { stampLicense } from "../lib/glb-license.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const CACHE = path.join(ROOT, ".cache", "library");
+/** Downloads; LIBRARY_CACHE moves them to another drive when the project drive is short of space. */
+export const CACHE = process.env.LIBRARY_CACHE ? path.resolve(process.env.LIBRARY_CACHE) : path.join(ROOT, ".cache", "library");
 export const OUT = path.join(ROOT, "public", "library");
 export const LIBRARY_JSON = path.join(ROOT, "src", "data", "library.json");
 
@@ -43,7 +44,7 @@ export async function download(url, dest, { retries = 3 } = {}) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { "User-Agent": "3d-models-library-build" } });
+      const res = await fetchRetry(url);
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       const tmp = `${dest}.part`;
       fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
@@ -56,8 +57,22 @@ export async function download(url, dest, { retries = 3 } = {}) {
   }
 }
 
+/** fetch with retries: a slow or flaky connection (connect timeouts, 5xx) shouldn't stop a long build. */
+export async function fetchRetry(url, { retries = 5 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "3d-models-library-build" } });
+      if (res.status >= 500 && attempt < retries) throw new Error(`${res.status}`);
+      return res;
+    } catch (err) {
+      if (attempt >= retries) throw new Error(`fetch ${url}: ${err.cause?.code ?? err.message}`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
 export async function fetchText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": "3d-models-library-build" } });
+  const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.text();
 }

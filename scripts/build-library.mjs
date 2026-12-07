@@ -22,8 +22,10 @@ import * as kaykit from "./library/sources/kaykit.mjs";
 import * as kenney from "./library/sources/kenney.mjs";
 import * as nasa from "./library/sources/nasa.mjs";
 import * as polygonalMind from "./library/sources/polygonal-mind.mjs";
+import * as polyhaven from "./library/sources/polyhaven.mjs";
+import * as quaternius from "./library/sources/quaternius.mjs";
 
-const SOURCES = { kenney, kaykit, "polygonal-mind": polygonalMind, nasa };
+const SOURCES = { kenney, kaykit, "polygonal-mind": polygonalMind, nasa, quaternius, polyhaven };
 
 const args = process.argv.slice(2);
 const arg = (name) => {

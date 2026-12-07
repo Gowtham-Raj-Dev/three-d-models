@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Bone, Boxes, Captions, Check, Clapperboard, Gauge, Plus, ShieldCheck } from "lucide-react";
 import { HeroShowcase, type HeroItem } from "@/components/hero-showcase";
 import { JsonLd } from "@/components/json-ld";
+import { siteJsonLd } from "@/lib/site-json-ld";
 import { ModelCard } from "@/components/model-card";
 import { PackDownloads } from "@/components/pack-downloads";
 import { SiteTour } from "@/components/site-tour";
@@ -212,6 +213,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={siteJsonLd} />
       <JsonLd data={faqJsonLd} />
       <JsonLd data={tourJsonLd} />
 

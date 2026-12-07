@@ -426,6 +426,75 @@ body::before {
   }
 }
 
+/*
+ * Footer (.ft-*) and model card (.mc-*): on every page, and every page carries its markup twice (HTML + the
+ * router payload). Short class names here instead of long Tailwind strings keep each of the ~7,800 model pages
+ * small, so the models repo stays under GitHub Pages' 1 GB limit.
+ */
+@layer components {
+  .ft { margin-top: 6rem; border-top: 1px solid var(--color-line); background: rgb(13 13 19 / 0.4); }
+  .ft a { transition: color 0.15s, border-color 0.15s, background-color 0.15s; }
+  .ft-top { max-width: 80rem; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; padding: 3rem 1rem 2.5rem; }
+  .ft-brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .ft-brand > p { max-width: 26rem; font-size: 0.875rem; line-height: 1.65; color: var(--color-muted); }
+  .ft-cta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ft-btn { display: inline-flex; align-items: center; height: 2.25rem; padding: 0 1rem; border-radius: 9999px; border: 1px solid var(--color-line-strong); font-size: 0.8125rem; font-weight: 500; color: var(--color-fg); }
+  .ft-btn:hover { background: rgb(255 255 255 / 0.06); }
+  .ft-btn-p { border-color: transparent; background: var(--color-fg); color: var(--color-bg); }
+  .ft-btn-p:hover { background: #fff; }
+  .ft-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ft-badges li { border: 1px solid var(--color-line); border-radius: 9999px; padding: 0.2rem 0.65rem; font-size: 11px; color: var(--color-subtle); }
+  .ft-h { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-subtle); }
+  .ft-col ul { display: grid; gap: 0.65rem; font-size: 0.875rem; color: var(--color-muted); }
+  .ft-col a:hover, .ft-about a:hover, .ft-legal a:hover { color: var(--color-fg); }
+  .ft-net { max-width: 80rem; margin: 0 auto; display: grid; gap: 2rem; padding: 2rem 1rem; border-top: 1px solid var(--color-line); }
+  .ft-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ft-chips a { display: inline-block; border: 1px solid var(--color-line); border-radius: 9999px; padding: 0.3rem 0.75rem; font-size: 0.8125rem; color: var(--color-muted); }
+  .ft-chips a:hover { border-color: var(--color-line-strong); background: rgb(255 255 255 / 0.04); color: var(--color-fg); }
+  .ft-parent img { width: 100%; max-width: 200px; height: auto; }
+  .ft-parent p { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.6; color: var(--color-muted); }
+  .ft-bot { border-top: 1px solid var(--color-line); }
+  .ft-bot-in { max-width: 80rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.25rem 1rem 0.5rem; }
+  .ft-about { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.875rem; color: var(--color-muted); }
+  .ft-made { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.875rem; color: var(--color-muted); }
+  .ft-made a { font-weight: 500; color: var(--color-fg); }
+  .ft-made a:hover { color: var(--color-accent); }
+  .ft-made span { color: rgb(160 160 178 / 0.5); }
+  .ft-legal { max-width: 80rem; margin: 0 auto; padding: 0.5rem 1rem 1.5rem; font-size: 0.75rem; line-height: 1.6; color: var(--color-subtle); }
+  .ft-legal a { color: var(--color-muted); text-decoration: underline; text-underline-offset: 2px; }
+  @media (width >= 40rem) {
+    .ft { margin-top: 8rem; }
+    .ft-top { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3.5rem 1.5rem 3rem; }
+    .ft-net { padding: 2rem 1.5rem; }
+    .ft-bot-in { padding: 1.25rem 1.5rem 0.5rem; }
+    .ft-legal { padding: 0.5rem 1.5rem 1.5rem; }
+  }
+  @media (width >= 64rem) {
+    .ft-top { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; }
+    .ft-brand { grid-column: auto; padding-right: 1.5rem; }
+    .ft-net { grid-template-columns: 1.4fr 1fr 15rem; gap: 3rem; align-items: start; }
+  }
+
+  .mc { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  .mc:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 24px 60px -24px rgb(139 92 246 / 0.5); }
+  .mc:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .mc-art { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #1a1726 0%, #0d0d13 70%); }
+  .mc-glow { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--g), transparent 50%); opacity: 0.6; transition: opacity 0.3s; }
+  .mc:hover .mc-glow { opacity: 1; }
+  .mc-sh { position: absolute; left: 2rem; right: 2rem; bottom: 1rem; height: 1.25rem; border-radius: 100%; background: rgb(0 0 0 / 0.7); filter: blur(12px); }
+  .mc-img { position: absolute; inset: 0; margin: auto; width: 86%; height: 86%; object-fit: contain; object-position: bottom; transition: transform 0.5s ease-out; }
+  .mc:hover .mc-img { transform: scale(1.04); }
+  .mc-go { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; background: var(--color-fg); color: var(--color-bg); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+  .mc:hover .mc-go { opacity: 1; transform: none; }
+  .mc-go svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mc-b { display: flex; flex: 1; flex-direction: column; gap: 0.125rem; border-top: 1px solid var(--color-line); padding: 0.875rem 1rem; }
+  .mc-t, .mc-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc-t { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--color-fg); }
+  .mc-s { font-size: 0.75rem; line-height: 1rem; color: var(--color-muted); }
+  .mc-m { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--color-subtle); }
+  .mc-m b { font-weight: 400; border: 1px solid var(--color-line); border-radius: 9999px; padding: 0.125rem 0.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
