@@ -102,6 +102,8 @@ export const CODELOVE = {
     { name: "Webly – Website Tools", url: "https://webly.codelove.in" },
     { name: "Minisites – Small Website", url: "https://minisites.codelove.in" },
     { name: "Noise Remover", url: "https://noiseremover.codelove.in" },
+    { name: "Audio to Text", url: "https://audiototext.codelove.in" },
+    { name: "Audio Translator", url: "https://audiotranslator.codelove.in" },
   ],
 };
 
