@@ -76,14 +76,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <FirebaseAnalytics />
-        {/* AdMaven Interstitial (account 907803, zone 1739100 = models only): a centred ad for 5 seconds.
+        {/* AdMaven Pop (account 907803, zone 1738976 = models only), on every page. The only AdMaven ad on models:
+            the user wants Pop and nothing else here.
             lazyOnload: loads after the page and its resources have loaded, so the 3D viewer starts first.
-            Zone 1739100 belongs to models only, so never put it on another site. Never add AdMaven to codelove.in (AdSense review). */}
+            Never add AdMaven to codelove.in (AdSense review). */}
         <Script
-          id="admaven-interstitial"
+          id="admaven-pop"
           strategy="lazyOnload"
           data-cfasync="false"
-          src="https://dcbbwymp1bhlf.cloudfront.net/?wbbcd=1739100"
+          src="https://dcbbwymp1bhlf.cloudfront.net/?wbbcd=1738976"
         />
         <RouteScrollReset />
         <a
