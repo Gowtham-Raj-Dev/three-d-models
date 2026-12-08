@@ -6,6 +6,7 @@ import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import RouteScrollReset from "@/components/RouteScrollReset";
+import { AdsNote } from "@/components/ads-note";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { models } from "@/lib/catalog";
 import { DEFAULT_IMAGE } from "@/lib/seo";
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteChrome>
           <SiteFooter />
         </SiteChrome>
+        <AdsNote />
       </body>
     </html>
   );
