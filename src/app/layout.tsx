@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { FirebaseAnalytics } from "@/components/firebase-analytics";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
@@ -75,6 +76,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <FirebaseAnalytics />
+        {/* AdMaven Interstitial (account 907803, zone 1739100 = models only): a centred ad for 5 seconds.
+            lazyOnload: loads after the page and its resources have loaded, so the 3D viewer starts first.
+            Zone 1739100 belongs to models only, so never put it on another site. Never add AdMaven to codelove.in (AdSense review). */}
+        <Script
+          id="admaven-interstitial"
+          strategy="lazyOnload"
+          data-cfasync="false"
+          src="https://dcbbwymp1bhlf.cloudfront.net/?wbbcd=1739100"
+        />
         <RouteScrollReset />
         <a
           href="#main"

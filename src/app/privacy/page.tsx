@@ -68,6 +68,11 @@ export default function PrivacyPage() {
         <p>
           We use or may use Google AdSense to show ads on {SITE.name}. Where ads are shown, the following applies:
         </p>
+        <p>
+          We also show ads from Ad-Maven, a third-party ad network. They load only after the page has finished loading.
+          Ad-Maven and its partners may use cookies and similar technologies to show and measure ads. Ad-Maven&apos;s own privacy
+          policy is on <TextLink href="https://ad-maven.com">ad-maven.com</TextLink>.
+        </p>
         <TextList>
           <li>
             Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or
