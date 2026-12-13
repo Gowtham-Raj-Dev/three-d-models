@@ -1,4 +1,5 @@
-import { Package } from "lucide-react";
+import Link from "next/link";
+import { Boxes, Eye } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { ModelGallery } from "@/components/model-gallery";
 import { button, Eyebrow } from "@/components/ui";
@@ -8,8 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: `Browse ${formatNumber(models.length)} Free 3D Models (GLB)`,
-  description: `Browse ${formatNumber(models.length)} free 3D models: rigged characters, animals, cars, houses, furniture, food, nature, trees and space. Preview in 3D and download as GLB — free for personal and commercial use.`,
+  title: `Free .GLB 3D Models (${formatNumber(models.length)}) — No Login, Instant Download`,
+  description: `Browse ${formatNumber(models.length)} free .GLB & glTF 3D models: rigged characters, animals, cars, houses, furniture, food, nature, trees and space. Preview in 3D and download without login.`,
   path: "/models/",
 });
 
@@ -52,14 +53,14 @@ export default function ModelsPage() {
             bikes, gaming assets, rigged characters, animals, vehicles, and more. Preview in 3D and download instantly.
           </p>
         </div>
-        <button
-          type="button"
-          disabled
-          title="Bundle downloads are disabled"
-          className={`${button.secondary} disabled:cursor-not-allowed disabled:opacity-40`}
-        >
-          <Package className="size-4" /> Download packs
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/viewer/" className={button.secondary}>
+            <Eye className="size-4" /> Free GLB Viewer
+          </Link>
+          <Link href="/builder/" className={button.secondary}>
+            <Boxes className="size-4" /> 3D Scene Builder
+          </Link>
+        </div>
       </header>
       <ModelGallery
         initial={models.slice(0, CARD_PAGE).map(toCard)}

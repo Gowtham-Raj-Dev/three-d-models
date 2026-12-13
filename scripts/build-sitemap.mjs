@@ -102,33 +102,55 @@ const CHANGEFREQ = "daily";
 const PRIORITY = "1.0";
 
 // Standard sitemap order: <loc>, <lastmod>, <changefreq>, <priority>, then extension tags like <image:image> last (the sitemap schema requires it).
-const urls = pages.map(({ path: p, images = [], data }) =>
-  [
-    "  <url>",
-    `    <loc>${esc(absoluteUrl(p))}</loc>`,
-    `    <lastmod>${lastmodFor(p, data)}</lastmod>`,
-    `    <changefreq>${CHANGEFREQ}</changefreq>`,
-    `    <priority>${PRIORITY}</priority>`,
-    ...images.map((src) => `    <image:image><image:loc>${esc(absoluteUrl(src))}</image:loc></image:image>`),
-    "  </url>",
-  ].join("\n"),
-);
-
+const SHARD_SIZE = 2500;
 const seen = new Set();
 for (const { path: p } of pages) {
   if (seen.has(p)) throw new Error(`build-sitemap: ${p} is listed twice`);
   seen.add(p);
 }
-if (pages.length > 50000) throw new Error(`build-sitemap: ${pages.length} URLs — over the 50,000 per-file limit, split it`);
 
-const xml = [
+const renderUrlset = (list) => {
+  const urls = list.map(({ path: p, images = [], data }) =>
+    [
+      "  <url>",
+      `    <loc>${esc(absoluteUrl(p))}</loc>`,
+      `    <lastmod>${lastmodFor(p, data)}</lastmod>`,
+      `    <changefreq>${CHANGEFREQ}</changefreq>`,
+      `    <priority>${PRIORITY}</priority>`,
+      ...images.map((src) => `    <image:image><image:loc>${esc(absoluteUrl(src))}</image:loc></image:image>`),
+      "  </url>",
+    ].join("\n"),
+  );
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
+    ...urls,
+    `</urlset>`,
+    "",
+  ].join("\n");
+};
+
+const corePages = pages.filter((p) => !p.path.startsWith("/models/") || p.path === "/models/" || p.path.startsWith("/models/category/") || p.path.startsWith("/models/collection/"));
+const modelPages = pages.filter((p) => p.path.startsWith("/models/") && p.path !== "/models/" && !p.path.startsWith("/models/category/") && !p.path.startsWith("/models/collection/"));
+
+const shards = [{ name: "sitemap-core.xml", list: corePages }];
+for (let i = 0; i < modelPages.length; i += SHARD_SIZE) {
+  const part = Math.floor(i / SHARD_SIZE) + 1;
+  shards.push({ name: `sitemap-models-${part}.xml`, list: modelPages.slice(i, i + SHARD_SIZE) });
+}
+
+for (const s of shards) {
+  fs.writeFileSync(path.join(ROOT, "src/data", s.name), renderUrlset(s.list));
+}
+
+const indexXml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
-  ...urls,
-  `</urlset>`,
+  `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+  ...shards.map((s) => `  <sitemap>\n    <loc>${esc(absoluteUrl(`/${s.name}`))}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
+  `</sitemapindex>`,
   "",
 ].join("\n");
 
-fs.writeFileSync(OUT, xml);
+fs.writeFileSync(OUT, indexXml);
 fs.writeFileSync(STATE, JSON.stringify(nextState, null, 0).replace(/\],"/g, '],\n"') + "\n");
-console.log(`build-sitemap: ${pages.length} URLs → src/data/sitemap.xml (${(Buffer.byteLength(xml) / 1024 / 1024).toFixed(2)} MB)`);
+console.log(`build-sitemap: ${pages.length} URLs → ${shards.length} shards + index src/data/sitemap.xml`);

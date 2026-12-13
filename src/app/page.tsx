@@ -31,7 +31,7 @@ import { absoluteUrl, CODELOVE, SITE } from "@/lib/site";
 import { formatClock, SITE_TOUR } from "@/lib/site-tour";
 
 export const metadata = pageMetadata({
-  title: `Free 3D Models Download — ${formatNumber(models.length)} Free GLB Files | CodeLove`,
+  title: `Free .GLB 3D Models Download — No Login, Instant (${formatNumber(models.length)} Models) | CodeLove`,
   description: SITE.description,
   path: "/",
   absoluteTitle: true,
@@ -131,6 +131,14 @@ const FAQ = [
   {
     q: "How do the animation clips work?",
     a: "Each clip is a skeleton-only .glb for the Biped rig used by the human characters. Adults share the same bone names (Bip01 …), so any clip plays on any adult; the child characters name their root Bip02.",
+  },
+  {
+    q: "Do I need an account or credits to download GLB files?",
+    a: "No login, no sign-up, and no download credits are required. Click the .glb button on any model page to save the file immediately.",
+  },
+  {
+    q: "What if a .glb download is not starting?",
+    a: "Every model page uses an instant blob downloader plus a direct '.glb' fallback link right below the download box. If a browser extension blocks downloads, use the direct link or open the model in the online GLB viewer and export it.",
   },
 ];
 

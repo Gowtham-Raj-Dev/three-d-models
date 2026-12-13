@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useProgress } from "@react-three/drei";
 import { Bone, Box, Expand, Palette, Pause, Play, RotateCcw, Rotate3d } from "lucide-react";
 import { asset } from "@/lib/asset";
@@ -124,6 +124,18 @@ export function ModelViewer({
   const [skeleton, setSkeleton] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  // On mobile viewports, show the lightweight WebP poster first and load Three.js + GLB on tap.
+  const [activateMobile, setActivateMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    if (hero) return;
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [hero]);
+  const showTapGate = !hero && isMobile && !activateMobile && !!poster;
   const onLoaded = useCallback(() => setLoaded(true), []);
 
   const current = animations.find((a) => a.id === animation) ?? null;
@@ -143,27 +155,51 @@ export function ModelViewer({
 
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
-      <div className="absolute inset-0">
-        <ViewerErrorBoundary fallback={fallback}>
-          <Scene
-            url={asset(glb)}
-            animationUrl={current ? (current.file.startsWith("embedded:") ? current.file : asset(current.file)) : null}
-            playing={playing}
-            autoRotate={autoRotate}
-            wireframe={wireframe}
-            skeleton={skeleton}
-            resetKey={resetKey}
-            interactive={!hero}
-            paused={covered}
-            azimuth={azimuth}
-            onLoaded={onLoaded}
-          />
-        </ViewerErrorBoundary>
-      </div>
+      {showTapGate ? (
+        <div className="absolute inset-0 grid place-items-center p-6 text-center">
+          {posterUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={posterUrl}
+              alt={`${title} 3D model preview`}
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 m-auto h-[82%] w-auto object-contain"
+            />
+          )}
+          <button
+            type="button"
+            onClick={() => setActivateMobile(true)}
+            className="glass relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/65 px-5 py-2.5 text-sm font-medium text-white shadow-lg backdrop-blur-md transition hover:bg-black/80"
+          >
+            <Rotate3d className="size-4 text-accent" /> Tap to Load 3D Preview
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="absolute inset-0">
+            <ViewerErrorBoundary fallback={fallback}>
+              <Scene
+                url={asset(glb)}
+                animationUrl={current ? (current.file.startsWith("embedded:") ? current.file : asset(current.file)) : null}
+                playing={playing}
+                autoRotate={autoRotate}
+                wireframe={wireframe}
+                skeleton={skeleton}
+                resetKey={resetKey}
+                interactive={!hero}
+                paused={covered}
+                azimuth={azimuth}
+                onLoaded={onLoaded}
+              />
+            </ViewerErrorBoundary>
+          </div>
 
-      <Loader loaded={loaded} poster={posterUrl} title={title} />
+          <Loader loaded={loaded} poster={posterUrl} title={title} />
+        </>
+      )}
 
-      {!hero && (
+      {!hero && !showTapGate && (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col gap-2 sm:inset-x-4 sm:bottom-4">
           {showAnimationPicker && animations.length > 0 && (
             <div className="pointer-events-auto no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
@@ -223,7 +259,7 @@ export function ModelViewer({
         </div>
       )}
 
-      {!hero && (
+      {!hero && !showTapGate && (
         <p className="pointer-events-none absolute top-3 right-4 hidden text-[11px] text-subtle sm:block">
           Drag to orbit · Scroll to zoom · Right-drag to pan
         </p>

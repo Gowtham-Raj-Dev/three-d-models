@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Download, Palette, ShieldCheck } from "lucide-react";
-import { PackButton } from "@/components/download-button";
+import { PackButton, GlbDownloadButton, PACKS_LOCKED } from "@/components/download-button";
 import { CustomizeOverlay } from "@/components/editor/customize-overlay";
 import { JsonLd } from "@/components/json-ld";
 import { ModelCard } from "@/components/model-card";
@@ -54,7 +54,7 @@ function displayName(m: ModelEntry) {
 }
 
 function seoTitle(m: ModelEntry) {
-  return `${displayName(m)} 3D Model — Free ${m.rigged ? "Rigged " : ""}GLB Download`;
+  return `${displayName(m)} 3D Model — Free ${m.rigged ? "Rigged " : ""}.GLB Download (No Login)`;
 }
 
 function seoKeywords(m: ModelEntry): string[] {
@@ -183,8 +183,11 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
   const idle = animations.find((a) => a.id.endsWith("idle_neutral_01")) ?? null;
   const related = [
     ...siblings.filter((m) => m !== model),
+    ...models.filter((m) => m !== model && m.collectionKey !== model.collectionKey && m.category === model.category && ((model.role && m.role === model.role) || (model.species && m.species === model.species) || m.rigged === model.rigged)),
     ...models.filter((m) => m.category === model.category && m.collectionKey !== model.collectionKey),
-  ].slice(0, 5);
+  ]
+    .filter((m, idx, arr) => arr.indexOf(m) === idx)
+    .slice(0, 8);
   const [w, h, d] = model.stats.size;
   const biped = model.source === "mit" && model.kind === "human";
   const src = sourceOf(model);
@@ -268,41 +271,57 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
 
           <section id="download" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-medium">Free download</h2>
-              <span className="text-xs text-subtle">No sign-up · commercial use allowed</span>
+              <h2 className="font-medium">Free .GLB download</h2>
+              <span className="text-xs text-subtle">No login · no credits · commercial use allowed</span>
             </div>
             <ul className="mt-4 space-y-2.5">
-              <DownloadOption title="Model only" detail={`Single .glb file · ${formatBytes(model.glbBytes)}`} note="License embedded in the file" highlight>
-                <a href={asset(model.glb)} download={`${model.id}.glb`} className={`${button.primary} rounded-xl px-4 py-2`}>
-                  <Download className="size-4" /> .glb
-                </a>
+              <DownloadOption title="Model only (.glb)" detail={`Single glTF 2.0 binary · ${formatBytes(model.glbBytes)}`} note="Instant download · license embedded in file" highlight>
+                <GlbDownloadButton glb={model.glb} filename={`${model.id}.glb`} label=".glb" />
               </DownloadOption>
-              <DownloadOption title="Custom colors" detail="Recolor any part, then download your .glb" note="Opens with your colors in any 3D app">
+              <DownloadOption title="Custom colors" detail="Recolor any part, then download your .glb" note="Opens with your colors in Blender, Unity or Three.js">
                 <a href="#customize" className={`${button.secondary} rounded-xl px-4 py-2`}>
                   <Palette className="size-4" /> Customize
                 </a>
               </DownloadOption>
-              <DownloadOption title={animations.length ? "Complete pack" : "Model + license"} detail={`.zip · ${formatBytes(complete.bytes)}`} note={complete.description}>
-                <PackButton pack={complete} label=".zip" />
-              </DownloadOption>
-              {collection.count > 1 && (
-                <DownloadOption
-                  title={`${collection.name} pack`}
-                  detail={`.zip · ${collection.count} models · ${formatBytes(collection.bytes)}`}
-                  note="The whole collection in one archive"
-                >
-                  <PackButton manifest={`/data/packs/${collection.key}.json`} label=".zip" />
-                </DownloadOption>
+              {!PACKS_LOCKED && (
+                <>
+                  <DownloadOption title={animations.length ? "Complete pack" : "Model + license"} detail={`.zip · ${formatBytes(complete.bytes)}`} note={complete.description}>
+                    <PackButton pack={complete} label=".zip" />
+                  </DownloadOption>
+                  {collection.count > 1 && (
+                    <DownloadOption
+                      title={`${collection.name} pack`}
+                      detail={`.zip · ${collection.count} models · ${formatBytes(collection.bytes)}`}
+                      note="The whole collection in one archive"
+                    >
+                      <PackButton manifest={`/data/packs/${collection.key}.json`} label=".zip" />
+                    </DownloadOption>
+                  )}
+                </>
               )}
             </ul>
             <p className="mt-3 text-xs text-subtle">
-              Need more?{" "}
-              <Link href="/packs/" className="text-muted underline underline-offset-2 hover:text-fg">
-                Browse all packs
+              Not downloading?{" "}
+              <a href={asset(model.glb)} download={`${model.id}.glb`} className="text-muted underline underline-offset-2 hover:text-fg">
+                Direct .glb link
+              </a>
+              {" · "}
+              <Link href="/viewer/" className="text-muted underline underline-offset-2 hover:text-fg">
+                Open in GLB viewer
               </Link>
-              {" · "}New to the format?{" "}
+              {" · "}
               <a href={CODELOVE_GUIDES.glb.url} className="text-muted underline underline-offset-2 hover:text-fg">
                 {CODELOVE_GUIDES.glb.name}
+              </a>
+            </p>
+            <p className="mt-2 text-xs text-subtle">
+              Need matching materials or sky lighting?{" "}
+              <a href="https://pbr-textures.codelove.in" className="text-muted underline underline-offset-2 hover:text-fg">
+                Free PBR Textures
+              </a>
+              {" · "}
+              <a href="https://hdri.codelove.in" className="text-muted underline underline-offset-2 hover:text-fg">
+                Free CC0 HDRIs
               </a>
             </p>
             <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm text-muted">
@@ -424,7 +443,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               View collection <ArrowRight className="size-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {related.map((m) => (
               <ModelCard key={m.slug} model={toCard(m)} />
             ))}

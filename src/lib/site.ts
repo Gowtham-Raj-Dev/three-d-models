@@ -16,7 +16,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://models.codelove.in").replace(/\/$/, ""),
   tagline: "Free 3D models",
   description:
-    "Thousands of free 3D models — rigged characters, animals, cars, buildings, furniture, food, nature, trees and space. Preview in real-time 3D and download GLB in one click, free for personal and commercial use.",
+    "Download thousands of free .GLB & glTF 3D models with no login and no credits. Preview rigged characters, animals, cars, buildings, furniture, food, trees and space in 3D and download instantly for Blender, Unity, Unreal and Three.js.",
   keywords: [
     "CodeLove 3D models",
     "codelove models",
@@ -85,6 +85,9 @@ export const CODELOVE = {
   name: "CodeLove",
   url: "https://codelove.in",
   tools: [
+    { name: "HDRI Studio", url: "https://hdri.codelove.in" },
+    { name: "PBR Textures", url: "https://pbr-textures.codelove.in" },
+    { name: "VectorIcons", url: "https://icons.codelove.in" },
     { name: "Gowtham Portfolio", url: "https://gowtham.codelove.in" },
     { name: "Free 3D Games", url: GAMES_SITE.url },
     { name: "Insta Downloader", url: "https://downloader.codelove.in" },

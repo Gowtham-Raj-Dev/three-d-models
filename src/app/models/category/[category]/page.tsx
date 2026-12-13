@@ -47,11 +47,11 @@ export async function generateMetadata({ params }: PageProps<"/models/category/[
   const count = inCategory(category).length;
   const info = CATEGORY_INFO[category];
   return pageMetadata({
-    title: `Free ${category} 3D Models (${formatNumber(count)})`,
-    description: `Download ${formatNumber(count)} free ${noun(category)} 3D models: ${info.blurb}. Preview in 3D, download GLB in one click — free for personal and commercial use.`,
+    title: `Free ${category} 3D Models (.GLB) — No Login, Instant (${formatNumber(count)})`,
+    description: `Download ${formatNumber(count)} free ${noun(category)} 3D models (.GLB / glTF): ${info.blurb}. Preview in 3D and download without login for Blender, Unity & Three.js.`,
     path: `/models/category/${slug}/`,
     image: { url: `/og/category-${slug}.jpg`, alt: `Free ${category} 3D models` },
-    keywords: [...info.keywords, `free ${noun(category)} 3D models`, `${info.singular} 3D model`, `${info.singular} GLB`, "free 3D models", "glTF"],
+    keywords: [...info.keywords, `free ${noun(category)} 3D models`, `${info.singular} 3D model`, `${info.singular} GLB`, "free .glb 3d models", "glTF"],
   });
 }
 
@@ -167,15 +167,29 @@ export default async function CategoryPage({ params }: PageProps<"/models/catego
         </div>
       )}
 
-      <section className="mt-16 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-        <h2 className="font-medium">About these {noun(category)} models</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          Every {info.singular} model here is a glTF 2.0 binary (.glb) with its textures inside, ready for three.js, Babylon.js, Unity, Unreal,
-          Godot, Blender and AR/VR. They are free for personal and commercial projects — the license travels inside each file, and models that
-          ask for credit name their author on the model page.{" "}
+      <section className="mt-16 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6 space-y-3">
+        <h2 className="font-medium">How to use these free {noun(category)} GLB 3D models</h2>
+        <p className="text-sm leading-relaxed text-muted">
+          Every {info.singular} model here is a single glTF 2.0 binary (.glb) with mesh, rig (where supported) and textures embedded, ready for{" "}
+          <strong>Blender, Unity, Unreal Engine, Godot, Three.js and Babylon.js</strong>. Download instantly with no account and no credits.{" "}
           <Link href="/license/" className="text-fg underline underline-offset-2">
             Licensing details
           </Link>
+        </p>
+        <p className="text-xs text-muted">
+          Pair your models with{" "}
+          <a href="https://hdri.codelove.in" className="text-fg underline underline-offset-2">
+            free CC0 HDRI lighting skies
+          </a>{" "}
+          and{" "}
+          <a href="https://pbr-textures.codelove.in" className="text-fg underline underline-offset-2">
+            free PBR textures
+          </a>{" "}
+          or test any file in our{" "}
+          <Link href="/viewer/" className="text-fg underline underline-offset-2">
+            online GLB viewer
+          </Link>
+          .
         </p>
       </section>
 
