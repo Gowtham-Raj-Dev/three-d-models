@@ -74,11 +74,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ) : null}
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
+        {/* AdMaven Floater (account 907803, zone 1738977 = models only) placed in <head>. */}
+        <script
+          async
+          data-cfasync="false"
+          src="//d7oc8z3lu6svo.cloudfront.net/?lzcod=1738977"
+        />
       </head>
       <body className="flex min-h-full flex-col">
         <FirebaseAnalytics />
-        {/* AdMaven Pop (account 907803, zone 1738976 = models only), on every page. The only AdMaven ad on models:
-            the user wants Pop and nothing else here.
+        {/* AdMaven Pop (account 907803, zone 1738976 = models only; Floater 1738977 is in <head>), on every page.
             lazyOnload: loads after the page and its resources have loaded, so the 3D viewer starts first.
             Never add AdMaven to codelove.in (AdSense review). */}
         <Script
