@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { FirebaseAnalytics } from "@/components/firebase-analytics";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
@@ -8,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import RouteScrollReset from "@/components/RouteScrollReset";
 import { AdsNote } from "@/components/ads-note";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 import { models } from "@/lib/catalog";
 import { DEFAULT_IMAGE } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -74,24 +74,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ) : null}
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
-        {/* AdMaven Floater (account 907803, zone 1738977 = models only) placed in <head>. */}
-        <script
-          async
-          data-cfasync="false"
-          src="//d7oc8z3lu6svo.cloudfront.net/?lzcod=1738977"
-        />
+        {/* AdMaven Pop 1738976 + Floater 1738977 (models only): defaults in src/lib/admaven.ts, switched from the admin.
+            Never add AdMaven to codelove.in (AdSense review). */}
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
         <FirebaseAnalytics />
-        {/* AdMaven Pop (account 907803, zone 1738976 = models only; Floater 1738977 is in <head>), on every page.
-            lazyOnload: loads after the page and its resources have loaded, so the 3D viewer starts first.
-            Never add AdMaven to codelove.in (AdSense review). */}
-        <Script
-          id="admaven-pop"
-          strategy="lazyOnload"
-          data-cfasync="false"
-          src="https://dcbbwymp1bhlf.cloudfront.net/?wbbcd=1738976"
-        />
         <RouteScrollReset />
         <a
           href="#main"
