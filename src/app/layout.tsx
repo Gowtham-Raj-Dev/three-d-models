@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/site-footer";
 import RouteScrollReset from "@/components/RouteScrollReset";
 import { AdsNote } from "@/components/ads-note";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
-import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 import { models } from "@/lib/catalog";
 import { DEFAULT_IMAGE } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -74,9 +73,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ) : null}
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
-        {/* AdMaven Pop 1738976 + Floater 1738977 (models only): defaults in src/lib/admaven.ts, switched from the admin.
+        {/* AdMaven Pop 1738976 + Floater 1738977 (models only): zones and defaults in public/am-boot.js, switched from
+            the admin. A file, not inline: inline it pushed the model pages over GitHub Pages' 1 GB limit.
             Never add AdMaven to codelove.in (AdSense review). */}
-        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} />
+        <script defer src="/am-boot.js" />
       </head>
       <body className="flex min-h-full flex-col">
         <FirebaseAnalytics />
