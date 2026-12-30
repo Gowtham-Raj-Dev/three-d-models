@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
  * src/components/firebase-analytics.tsx, ads are src/lib/adsense.ts, browser storage is the scene builder
  * (src/lib/builder/) and the games (src/components/games/shared/), online play is cannon-cove/online.ts.
  */
-const UPDATED = "2026-10-10";
+const UPDATED = "2026-12-30";
 
 export default function PrivacyPage() {
   return (
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       updated={UPDATED}
       intro={
         <>
-          The short version: {SITE.name} has no accounts and never asks for your name or email address. It counts visits with
+          The short version: {SITE.name} has no accounts and asks for your name and email address only if you send us a message. It counts visits with
           Google Analytics, keeps your saves and settings in your own browser, and uses or may use Google AdSense to show ads.
           The details are below.
         </>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
       <TextSection id="not-collected" title="What we do not collect">
         <TextList>
           <li>There is no sign-up, login or profile, and nothing to pay for, so we hold no names, passwords or payment details.</li>
-          <li>The site has no contact form, comment box or newsletter.</li>
+          <li>The site has no comment box or newsletter.</li>
           <li>
             A file you open in the <TextLink href="/viewer/">GLB Viewer</TextLink> and a scene you build in the{" "}
             <TextLink href="/builder/">Scene Builder</TextLink> are handled inside your browser. They are not uploaded to us.
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
         </TextList>
         <p>
           Ad vendors may read or set cookies and use device identifiers and your IP address to choose, limit and measure ads. We
-          do not give them your name or email address — we do not have them.
+          do not give them your name or email address.
         </p>
       </TextSection>
 
@@ -153,7 +153,11 @@ export default function PrivacyPage() {
         </p>
       </TextSection>
 
-      <TextSection id="email" title="If you email us">
+      <TextSection id="email" title="If you write to us">
+        <p>
+          If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply.
+          We use it only for that. To have a message deleted, email us.
+        </p>
         <p>
           When you write to <TextLink href={`mailto:${SITE.email}`}>{SITE.email}</TextLink> we receive your email address and
           whatever you put in the message. We use them only to answer you.

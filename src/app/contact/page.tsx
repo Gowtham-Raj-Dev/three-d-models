@@ -1,13 +1,11 @@
-import { Mail } from "lucide-react";
-import { CopyButton } from "@/components/copy-button";
+import ContactPanel from "@/components/contact-panel";
 import { TextLink, TextList, TextPage, TextSection } from "@/components/text-page";
-import { button } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact — Questions, Fixes and Removal Requests",
-  description: `Contact ${SITE.name} by email at ${SITE.email}: questions, bug reports, a model with the wrong credit or license, removal requests and privacy questions.`,
+  description: `Contact ${SITE.name} with the form or by email at ${SITE.email}: questions, bug reports, a model with the wrong credit or license, removal requests and privacy questions.`,
   path: "/contact/",
 });
 
@@ -16,18 +14,15 @@ export default function ContactPage() {
     <TextPage
       eyebrow="Contact"
       title="Get in touch."
-      intro="A question, a bug, a model with the wrong credit, or something that should be taken down — write to us by email."
+      intro="A question, a bug, a model with the wrong credit, or something that should be taken down — send us a message."
     >
-      <section className="rounded-2xl border border-line bg-surface/60 p-6">
-        <h2 className="text-sm font-medium text-muted">Email</h2>
-        <p className="mt-2 text-xl font-semibold tracking-tight break-all sm:text-2xl">{SITE.email}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${SITE.email}`} className={button.primary}>
-            <Mail className="size-4" /> Write an email
-          </a>
-          <CopyButton text={SITE.email} label="Copy address" />
-        </div>
-      </section>
+      <ContactPanel
+        site="models.codelove.in"
+        email={SITE.email}
+        accent="#7c3aed"
+        accentInk="#ffffff"
+        bugHint="Paste the model's page link. What went wrong, and which app or browser?"
+      />
 
       <TextSection title="What to include">
         <TextList>
@@ -64,13 +59,6 @@ export default function ContactPage() {
             <TextLink href="/developers/">For developers &amp; AI</TextLink> — loading the models by URL and reading the catalog files.
           </li>
         </TextList>
-      </TextSection>
-
-      <TextSection title="Email only">
-        <p>
-          The site has no contact form and no accounts, so email is the way to reach us. We use your address and your message only
-          to answer you.
-        </p>
       </TextSection>
     </TextPage>
   );

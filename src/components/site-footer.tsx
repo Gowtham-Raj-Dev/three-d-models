@@ -59,7 +59,6 @@ const COLUMNS = [
 /** Who runs the site, how to reach them and the policies — in the footer of every page. */
 const ABOUT = [
   { href: "/about/", label: "About" },
-  { href: "/community/", label: "Community" },
   { href: "/contact/", label: "Contact" },
   { href: "/privacy/", label: "Privacy policy" },
   { href: "/terms/", label: "Terms of use" },
@@ -100,26 +99,26 @@ export function SiteFooter() {
             </ul>
           </nav>
         ))}
-      </div>
-
-      {/* The main CodeLove site, its other tools and the guides: compact chips, so nothing leaves a gap. */}
-      <div className="ft-net">
-        <nav aria-label={`${CODELOVE.name} network`}>
-          <h2 className="ft-h">{CODELOVE.name} network</h2>
-          <ul className="ft-chips">
-            {[{ name: CODELOVE.name, url: CODELOVE.url }, ...CODELOVE.tools].map((site) => (
-              <li key={site.url}>
-                <a href={site.url}>{site.name}</a>
+        <nav aria-label="Guides" className="ft-col">
+          <h2 className="ft-h">Guides</h2>
+          <ul>
+            {Object.values(CODELOVE_GUIDES).map((guide) => (
+              <li key={guide.url}>
+                <a href={guide.url}>{guide.name}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="Guides">
-          <h2 className="ft-h">Guides</h2>
-          <ul className="ft-chips">
-            {Object.values(CODELOVE_GUIDES).map((guide) => (
-              <li key={guide.url}>
-                <a href={guide.url}>{guide.name}</a>
+      </div>
+
+      {/* The main CodeLove site, and its other tools: compact chips, so nothing leaves a gap. */}
+      <div className="ft-net">
+        <nav aria-label={`${CODELOVE.name} network`}>
+          <h2 className="ft-h">{CODELOVE.name} network</h2>
+          <ul className="ft-sites">
+            {[{ name: CODELOVE.name, url: CODELOVE.url }, ...CODELOVE.tools].map((site) => (
+              <li key={site.url}>
+                <a href={site.url}>{site.name}</a>
               </li>
             ))}
           </ul>

@@ -13,8 +13,8 @@ const LINKS = [
   { href: "/builder/", label: "Scene Builder", match: (p: string) => p.startsWith("/builder"), cta: true },
   { href: "/tutorials/", label: "Tutorials", match: (p: string) => p.startsWith("/tutorials") },
   { href: "/viewer/", label: "GLB Viewer", match: (p: string) => p.startsWith("/viewer") },
-  { href: "/community/", label: "Community", match: (p: string) => p.startsWith("/community") },
   { href: "/developers/", label: "Developers", match: (p: string) => p.startsWith("/developers") },
+  { href: "/contact/", label: "Contact", match: (p: string) => p.startsWith("/contact") },
 ];
 
 export function SiteNav() {

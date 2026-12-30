@@ -448,9 +448,8 @@ body::before {
   .ft-col ul { display: grid; gap: 0.65rem; font-size: 0.875rem; color: var(--color-muted); }
   .ft-col a:hover, .ft-about a:hover, .ft-legal a:hover { color: var(--color-fg); }
   .ft-net { max-width: 80rem; margin: 0 auto; display: grid; gap: 2rem; padding: 2rem 1rem; border-top: 1px solid var(--color-line); }
-  .ft-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .ft-chips a { display: inline-block; border: 1px solid var(--color-line); border-radius: 9999px; padding: 0.3rem 0.75rem; font-size: 0.8125rem; color: var(--color-muted); }
-  .ft-chips a:hover { border-color: var(--color-line-strong); background: rgb(255 255 255 / 0.04); color: var(--color-fg); }
+  .ft-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 1.5rem; font-size: 0.875rem; color: var(--color-muted); }
+  .ft-sites a:hover { color: var(--color-fg); }
   .ft-parent img { width: 100%; max-width: 200px; height: auto; }
   .ft-parent p { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.6; color: var(--color-muted); }
   .ft-bot { border-top: 1px solid var(--color-line); }
@@ -465,14 +464,14 @@ body::before {
   @media (width >= 40rem) {
     .ft { margin-top: 8rem; }
     .ft-top { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3.5rem 1.5rem 3rem; }
-    .ft-net { padding: 2rem 1.5rem; }
+    .ft-net { padding: 2rem 1.5rem; } .ft-sites { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ft-bot-in { padding: 1.25rem 1.5rem 0.5rem; }
     .ft-legal { padding: 0.5rem 1.5rem 1.5rem; }
   }
   @media (width >= 64rem) {
-    .ft-top { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; }
+    .ft-top { grid-template-columns: 1.5fr repeat(4, 1fr); gap: 2.5rem; }
     .ft-brand { grid-column: auto; padding-right: 1.5rem; }
-    .ft-net { grid-template-columns: 1.4fr 1fr 15rem; gap: 3rem; align-items: start; }
+    .ft-net { grid-template-columns: 1fr 16.25rem; gap: 3rem; align-items: start; } .ft-sites { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   .mc { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-surface); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
