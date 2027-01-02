@@ -238,7 +238,7 @@ export default async function ModelPage({ params }: PageProps<"/models/[slug]">)
               defaultAnimation={idle?.id ?? null}
               azimuth={model.kind === "human" ? 0.25 : 0.75}
               customizeHref="#customize"
-              className="h-[62vh] min-h-[420px] lg:h-[calc(100vh-7rem)] lg:max-h-[820px]"
+              className="h-[62vh] min-h-[420px] lg:h-[calc(100vh-12rem)] lg:max-h-[820px]"
             />
           </div>
           {siblings.length > 1 && (
